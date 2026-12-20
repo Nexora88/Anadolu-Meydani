@@ -4,7 +4,9 @@
     ".write": false,
     "messages": {
       ".read": "auth != null",
-      ".indexOn": ["createdAt"],
+      ".indexOn": [
+        "createdAt"
+      ],
       "$messageId": {
         ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true)",
         ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'name', 'place', 'text', 'createdAt']) && newData.child('uid').isString() && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 24 && newData.child('place').isString() && newData.child('place').val().length <= 32 && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 280 && newData.child('createdAt').isNumber())"
@@ -12,10 +14,19 @@
     },
     "songRequests": {
       ".read": "auth != null && auth.token.admin === true",
-      ".indexOn": ["createdAt"],
+      ".indexOn": [
+        "createdAt"
+      ],
       "$requestId": {
         ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending') || auth.token.admin === true)",
         ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'name', 'place', 'song', 'artist', 'note', 'status', 'createdAt']) && newData.child('uid').isString() && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 24 && newData.child('place').isString() && newData.child('place').val().length <= 32 && newData.child('song').isString() && newData.child('song').val().length > 0 && newData.child('song').val().length <= 100 && newData.child('artist').isString() && newData.child('artist').val().length <= 100 && newData.child('note').isString() && newData.child('note').val().length <= 180 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected') && newData.child('createdAt').isNumber())"
+      }
+    },
+    "profiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "!newData.exists() || (newData.hasChildren(['nickname', 'place', 'updatedAt']) && newData.child('nickname').isString() && newData.child('nickname').val().length > 0 && newData.child('nickname').val().length <= 24 && newData.child('place').isString() && newData.child('place').val().length <= 32 && newData.child('updatedAt').isNumber())"
       }
     }
   }
