@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AudioLines, Radio, Play, Pause, MessageCircle, Music2, MapPin, Send, Headphones, RadioTower, ShieldCheck, Clock3, Menu } from "lucide-react";
+import { useState } from "react";
+import { AudioLines, Radio, Play, MessageCircle, Music2, MapPin, Send, Headphones, RadioTower, ShieldCheck, Clock3, Menu } from "lucide-react";
 
 const initialMessages = [
   { name: "Merve", place: "Keşan", message: "Herkese Trakya'dan selamlar! 🌾" },
@@ -17,13 +17,12 @@ const schedule = [
 ];
 
 export default function Home() {
-  const [playing, setPlaying] = useState(false);
   const [messages, setMessages] = useState(initialMessages);
   const [draft, setDraft] = useState("");
   const [nickname, setNickname] = useState("Misafir");
   const [place, setPlace] = useState("Memleketim");
   const [menuOpen, setMenuOpen] = useState(false);
-  const listenerCount = useMemo(() => "—", []);
+  const listenerCount = "—";
 
   function sendMessage(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -72,7 +71,7 @@ export default function Home() {
             <div className="mb-6 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[.2em] text-slate-400">Canlı yayın</span><span className="rounded-full bg-amber-400/10 px-3 py-1 text-[11px] text-amber-300">Yakında</span></div>
             <h2 className="text-3xl font-black">Sesimiz hiç<br />kesilmesin.</h2>
             <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">Bu alan gerçek radyo akışına bağlanacak. Yayın sunucusu ve lisanslı/izinli müzik kataloğu hazır olduğunda oynatıcı aktif edilecek.</p>
-            <button disabled onClick={() => setPlaying(!playing)} className="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-2xl bg-rose-600 px-6 py-4 font-bold text-white opacity-60 shadow-lg shadow-rose-950/40"><Play size={19} fill="currentColor" /> Yayın henüz aktif değil</button>
+            <button disabled className="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-2xl bg-rose-600 px-6 py-4 font-bold text-white opacity-60 shadow-lg shadow-rose-950/40"><Play size={19} fill="currentColor" /> Yayın henüz aktif değil</button>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white/[.04] p-4"><Headphones className="mb-2 text-amber-300" size={19} /><div className="text-xl font-bold">{listenerCount}</div><div className="text-xs text-slate-500">Dinleyici</div></div>
               <div className="rounded-2xl bg-white/[.04] p-4"><Clock3 className="mb-2 text-amber-300" size={19} /><div className="text-xl font-bold">7/24</div><div className="text-xs text-slate-500">Hedef yayın düzeni</div></div>
