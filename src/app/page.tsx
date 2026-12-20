@@ -11,9 +11,14 @@ const schedule = [
 ];
 
 const music = [
-  { title: "Peaceful Drift", artist: "HoliznaCC0", mood: "Sakin · Lo-fi", duration: "02:08", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
-  { title: "Into The Mist", artist: "HoliznaCC0", mood: "Enstrümantal · Chill", duration: "02:09", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/into-the-mist-lofi-calm-relaxed/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
-  { title: "Saturation", artist: "HoliznaCC0", mood: "Lo-fi · Rahat", duration: "02:35", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/saturation-lofi-calm-relaxed/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
+  { title: "İzmir Marşı", artist: "Türk marşı · ortak hafıza", mood: "Cumhuriyet · coşku", duration: "Dinleme kaynağı", url: "https://www.youtube.com/results?search_query=%C4%B0zmir+Mar%C5%9F%C4%B1", license: "Harici dinleme", note: "Kayıt ve icra hakları ilgili hak sahiplerine aittir; sitede ses dosyası barındırılmaz." },
+  { title: "Gençlik Marşı", artist: "Geleneksel marş", mood: "Birlik · umut", duration: "Dinleme kaynağı", url: "https://www.youtube.com/results?search_query=Gen%C3%A7lik+Mar%C5%9F%C4%B1", license: "Harici dinleme", note: "Kayıt ve icra hakları ilgili hak sahiplerine aittir; sitede ses dosyası barındırılmaz." },
+  { title: "Çanakkale Türküsü", artist: "Anadolu halk ezgisi", mood: "Tarih · hatıra", duration: "Dinleme kaynağı", url: "https://www.youtube.com/results?search_query=%C3%87anakkale+T%C3%BCrk%C3%BCs%C3%BC", license: "Harici dinleme", note: "Kayıt ve icra hakları ilgili hak sahiplerine aittir; sitede ses dosyası barındırılmaz." },
+  { title: "Edirne'nin Ardı Bayler", artist: "Edirne / Rumeli türküsü", mood: "Edirne · yöresel", duration: "Dinleme kaynağı", url: "https://www.youtube.com/watch?v=8qWN5RWsJVI", license: "Harici dinleme", note: "Edirne repertuvarından; bağlantı harici dinleme sayfasını açar." },
+  { title: "Yüksek Yüksek Tepelere", artist: "Trakya / Rumeli türküsü", mood: "Trakya · gelenek", duration: "Dinleme kaynağı", url: "https://www.youtube.com/watch?v=U6798CopBuU", license: "Harici dinleme", note: "Yöresel repertuvar kaydı; bağlantı harici dinleme sayfasını açar." },
+  { title: "Kızılcıklar Oldu Mu", artist: "Edirne türküsü", mood: "Edirne · halk müziği", duration: "Dinleme kaynağı", url: "https://www.youtube.com/results?search_query=K%C4%B1z%C4%B1lc%C4%B1klar+Oldu+Mu", license: "Harici dinleme", note: "Edirne repertuvarından; bağlantı harici dinleme sayfasını açar." },
+  { title: "Alişimin Kaşları Kare", artist: "Edirne / Rumeli türküsü", mood: "Rumeli · gelenek", duration: "Dinleme kaynağı", url: "https://www.youtube.com/watch?v=H6zR_hzOq7Y", license: "Harici dinleme", note: "Yöresel repertuvar kaydı; bağlantı harici dinleme sayfasını açar." },
+  { title: "Kavak Kavağa Yaslanır", artist: "Edirne türküsü", mood: "Edirne · halk müziği", duration: "Dinleme kaynağı", url: "https://www.youtube.com/watch?v=r9jGQBhPfmI", license: "Harici dinleme", note: "Edirne repertuvarından; bağlantı harici dinleme sayfasını açar." },
 ];
 
 export default function Home() {
@@ -38,7 +43,7 @@ export default function Home() {
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/[.07] px-4 py-2 text-[10px] font-bold tracking-[.2em] text-amber-200"><Sparkles size={13} /> HER YÖREDEN, TEK MEYDANDAN</div>
           <h1 className="max-w-2xl text-[clamp(2.7rem,6vw,5.3rem)] font-black leading-[1.02] tracking-[-.055em]">Memleketin sesi<br /><span className="bg-gradient-to-r from-rose-300 via-amber-200 to-rose-300 bg-clip-text text-transparent">burada buluşur.</span></h1>
           <p className="mt-7 max-w-lg text-[15px] leading-8 text-slate-400">Trakya'dan Anadolu'ya türküler, hikâyeler ve memleket hasreti. Aynı frekansta, aynı meydanda.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><a href="#radyo" className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3.5 text-sm font-bold shadow-lg shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-500"><Radio size={17} /> Radyoyu keşfet</a><a href="#arsiv" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-amber-300/30"><Music2 size={17} /> Ücretsiz müzikler</a></div>
+          <div className="mt-9 flex flex-wrap gap-3"><a href="#radyo" className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3.5 text-sm font-bold shadow-lg shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-500"><Radio size={17} /> Radyoyu keşfet</a><a href="#arsiv" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-amber-300/30"><Music2 size={17} /> Türkülerimiz</a></div>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-slate-500"><span className="flex items-center gap-2"><MapPin size={14} className="text-rose-300" /> Türkiye'nin dört bir yanından</span><span className="flex items-center gap-2"><Heart size={14} className="text-rose-300" /> Bağımsız topluluk</span></div>
         </div>
         <div id="radyo" className="glass relative overflow-hidden rounded-[32px] p-6 shadow-2xl shadow-black/20 sm:p-8">
@@ -56,7 +61,7 @@ export default function Home() {
 
       <section id="arsiv" className="border-y border-white/[.06] bg-white/[.018] py-16 md:py-20">
         <div className="shell">
-          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><div className="text-[10px] font-black tracking-[.24em] text-amber-200">LİSANSLI BAŞLANGIÇ SEÇKİSİ</div><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Ücretsiz müzik arşivi</h2><p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">İlk seçkide CC0 lisanslı enstrümantal eserler var. Her parçanın kaynağı ve lisansı ayrı ayrı gösterilir.</p></div><a href="https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-amber-200 hover:text-amber-100">Sanatçı kataloğu <ArrowUpRight size={14} /></a></div>
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><div className="text-[10px] font-black tracking-[.24em] text-amber-200">TRAKYA'DAN ANADOLU'YA EZGİLER</div><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Türkülerimiz ve marşlarımız</h2><p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">Millî marşlar, Edirne ve Keşan çevresinin türküleri, Rumeli ezgileri ve Anadolu'nun ortak hafızası. Dinleme bağlantıları ilgili kaynaklara yönlendirir.</p></div><a href="https://www.edirne.com.tr/en/get-to-know-edirne/edirne-folk-songs" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-amber-200 hover:text-amber-100">Edirne türküleri <ArrowUpRight size={14} /></a></div>
           <div className="grid gap-4 md:grid-cols-3">
             {music.map((track, index) => <article key={track.title} className="glass group rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-300/25">
               <div className="flex items-center justify-between"><div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-rose-500/20 to-amber-300/10 text-amber-200"><Waves size={20} /></div><span className="rounded-full border border-emerald-300/20 bg-emerald-300/[.07] px-2.5 py-1 text-[9px] font-bold text-emerald-200">{track.license}</span></div>
@@ -65,7 +70,7 @@ export default function Home() {
               <p className="mt-3 text-[10px] leading-5 text-slate-500">{track.note}. FMA'daki eser sayfasından dosyayı indir.</p>
             </article>)}
           </div>
-          <div className="mt-6 rounded-2xl border border-amber-300/15 bg-amber-300/[.045] p-4 text-xs leading-6 text-slate-400"><ShieldCheck className="mr-2 inline text-amber-200" size={15} /> Bu kartlar lisans/kaynak kataloğudur; ses dosyaları henüz Anadolu Meydanı sunucusuna yüklenmiş değildir. Yayın sunucusuna alınmadan önce her dosyanın lisans kaydı ve indirilmiş dosya hash'i arşivlenecek.</div>
+          <div className="mt-6 rounded-2xl border border-amber-300/15 bg-amber-300/[.045] p-4 text-xs leading-6 text-slate-400"><ShieldCheck className="mr-2 inline text-amber-200" size={15} /> Bu bölüm kaynaklı dinleme rehberidir; harici kayıtlar hak sahiplerinin platformlarında açılır. Bir eseri kendi sunucumuzda yayımlamak için ayrıca uygun kayıt ve yayın izni gerekir.</div>
         </div>
       </section>
 
