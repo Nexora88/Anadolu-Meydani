@@ -67,6 +67,20 @@ export default function CommunityHub() {
 
   useEffect(() => {
     if (!database || !user) {
+      setNickname("");
+      setPlace("");
+      setMessages([]);
+      return;
+    }
+    return onValue(ref(database, "profiles/" + user.uid), (snapshot) => {
+      const profile = snapshot.val() as { nickname?: string; place?: string } | null;
+      setNickname(profile?.nickname ?? user.displayName ?? "");
+      setPlace(profile?.place ?? "");
+    });
+  }, [user]);
+
+  useEffect(() => {
+    if (!database || !user) {
       setMessages([]);
       return;
     }
@@ -105,6 +119,13 @@ export default function CommunityHub() {
         const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
         const displayName = nickname.trim().slice(0, 24);
         await updateProfile(credential.user, { displayName: displayName || "Meydanlı" });
+        if (database) {
+          await set(ref(database, "profiles/" + credential.user.uid), {
+            nickname: displayName || "Meydanlı",
+            place: place.trim().slice(0, 32),
+            updatedAt: Date.now(),
+          });
+        }
         setNotice("Hesabın oluşturuldu. Meydana hoş geldin!");
       } else {
         await signInWithEmailAndPassword(auth, email.trim(), password);
@@ -123,6 +144,19 @@ export default function CommunityHub() {
       setAuthError(messages[code ?? ""] ?? "İşlem tamamlanamadı. Firebase yapılandırmasını kontrol et.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function saveProfile() {
+    if (!database || !user) return;
+    try {
+      const safeNickname = (nickname.trim() || user.displayName || "Meydanlı").slice(0, 24);
+      const safePlace = place.trim().slice(0, 32);
+      await set(ref(database, "profiles/" + user.uid), { nickname: safeNickname, place: safePlace, updatedAt: Date.now() });
+      await updateProfile(user, { displayName: safeNickname });
+      setNotice("Profil bilgilerin kaydedildi.");
+    } catch {
+      setNotice("Profil kaydedilemedi. Bağlantını kontrol et.");
     }
   }
 
@@ -225,6 +259,7 @@ export default function CommunityHub() {
             <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={24} placeholder={user.displayName || "Rumuz"} className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-rose-400" />
             <label className="mt-4 block text-xs text-slate-400">Memleket etiketi</label>
             <input value={place} onChange={(e) => setPlace(e.target.value)} maxLength={32} placeholder="Örn. Keşan" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-rose-400" />
+            <button onClick={saveProfile} className="mt-3 w-full rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-amber-200">Profil bilgilerini kaydet</button>
             {admin && <div className="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-sm text-amber-200"><ShieldCheck className="mr-2 inline" size={16} /> Admin moderasyon yetkisi aktif · {pendingCount} bekleyen istek</div>}
           </>
         )}
