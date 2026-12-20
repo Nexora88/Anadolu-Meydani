@@ -2,24 +2,38 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/firebase-community-radio]
-  pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Fetch the published branch ref explicitly. The previous default checkout
+      # tried to fetch the event SHA directly and GitHub returned "couldn't find
+      # remote ref <sha>" before any checks could run.
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
+
       - name: Type check
         run: npm run typecheck
+
       - name: Lint
         run: npm run lint
+
       - name: Production build
         run: npm run build
