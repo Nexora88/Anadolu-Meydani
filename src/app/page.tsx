@@ -1,109 +1,82 @@
 "use client";
 
-import { useState } from "react";
-import { AudioLines, Radio, Play, MessageCircle, Music2, MapPin, Send, Headphones, RadioTower, ShieldCheck, Clock3, Menu } from "lucide-react";
-
-const initialMessages = [
-  { name: "Merve", place: "Keşan", message: "Herkese Trakya'dan selamlar! 🌾" },
-  { name: "Ali", place: "Sivas", message: "Sıradaki parça için bir Neşet Ertaş isteğim var." },
-  { name: "Deniz", place: "İzmir", message: "Bu meydanda buluşmak çok güzel." }
-];
+import { AudioLines, Clock3, Headphones, Heart, MapPin, Music2, Radio, RadioTower, ShieldCheck, Sparkles, Waves, ArrowUpRight } from "lucide-react";
+import CommunityHub from "@/components/community-hub";
 
 const schedule = [
-  { time: "08:00", title: "Güne Türküyle Başla", detail: "Anadolu'dan günaydın" },
-  { time: "12:00", title: "Memleketin Sesi", detail: "Yörelerden seçmeler" },
-  { time: "18:00", title: "Akşam Meydanı", detail: "İstekler ve sohbet" },
-  { time: "21:00", title: "Gece Yolculuğu", detail: "Sakin ezgiler" }
+  { time: "08:00", title: "Güne Türküyle Başla", detail: "Anadolu'dan günaydın", tag: "Sabah" },
+  { time: "12:00", title: "Memleketin Sesi", detail: "Yörelerden seçmeler", tag: "Gündüz" },
+  { time: "18:00", title: "Akşam Meydanı", detail: "İstekler ve sohbet", tag: "Akşam" },
+  { time: "21:00", title: "Gece Yolculuğu", detail: "Sakin ezgiler", tag: "Gece" },
+];
+
+const music = [
+  { title: "Peaceful Drift", artist: "HoliznaCC0", mood: "Sakin · Lo-fi", duration: "02:08", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
+  { title: "Into The Mist", artist: "HoliznaCC0", mood: "Enstrümantal · Chill", duration: "02:09", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/into-the-mist-lofi-calm-relaxed/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
+  { title: "Saturation", artist: "HoliznaCC0", mood: "Lo-fi · Rahat", duration: "02:35", url: "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/saturation-lofi-calm-relaxed/", license: "CC0 1.0", note: "Kamu malı / izin gerektirmeyen lisans" },
 ];
 
 export default function Home() {
-  const [messages, setMessages] = useState(initialMessages);
-  const [draft, setDraft] = useState("");
-  const [nickname, setNickname] = useState("Misafir");
-  const [place, setPlace] = useState("Memleketim");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const listenerCount = "—";
-
-  function sendMessage(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = draft.trim();
-    if (!message) return;
-    setMessages((current) => [...current.slice(-19), { name: nickname.trim() || "Misafir", place: place.trim() || "Anadolu", message }]);
-    setDraft("");
-  }
-
   return (
     <main className="min-h-screen overflow-hidden">
-      <div className="pointer-events-none fixed inset-0 -z-10" style={{ background: "radial-gradient(ellipse at 18% 8%, rgba(225,29,72,.13), transparent 35%), radial-gradient(ellipse at 85% 48%, rgba(245,158,11,.08), transparent 32%)" }} />
-      <header className="border-b border-white/10">
-        <div className="shell flex h-20 items-center justify-between gap-4">
+      <div className="pointer-events-none fixed inset-0 -z-10" style={{ background: "radial-gradient(ellipse at 12% 5%, rgba(225,29,72,.18), transparent 34%), radial-gradient(ellipse at 88% 32%, rgba(245,158,11,.10), transparent 32%), linear-gradient(180deg,#080e1b 0%,#0b1424 52%,#080e1b 100%)" }} />
+      <header className="sticky top-0 z-30 border-b border-white/[.08] bg-[#080e1b]/85 backdrop-blur-xl">
+        <div className="shell flex min-h-[76px] items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-3 no-underline">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-rose-600 shadow-lg shadow-rose-950/40"><AudioLines size={25} /></div>
-            <div><div className="text-lg font-black tracking-tight">ANADOLU <span className="text-rose-400">MEYDANI</span></div><div className="text-[10px] tracking-[.23em] text-slate-400">ORTAK SESİMİZ</div></div>
+            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 shadow-lg shadow-rose-950/40"><AudioLines size={24} /></div>
+            <div><div className="text-[15px] font-black tracking-[.08em]">ANADOLU <span className="text-rose-400">MEYDANI</span></div><div className="mt-0.5 text-[9px] tracking-[.28em] text-slate-500">TRAKYA'DAN ANADOLU'YA</div></div>
           </a>
-          <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-            <a className="hover:text-amber-300" href="#radyo">Canlı Radyo</a><a className="hover:text-amber-300" href="#program">Yayın Akışı</a><a className="hover:text-amber-300" href="#sohbet">Meydan Sohbeti</a>
+          <nav className="hidden items-center gap-7 text-[13px] font-medium text-slate-300 md:flex">
+            <a className="transition hover:text-amber-300" href="#radyo">Radyo</a><a className="transition hover:text-amber-300" href="#arsiv">Müzik arşivi</a><a className="transition hover:text-amber-300" href="#program">Yayın akışı</a><a className="transition hover:text-amber-300" href="#topluluk">Meydan</a>
           </nav>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="rounded-xl border border-white/10 p-2 md:hidden" aria-label="Menüyü aç"><Menu /></button>
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-2 text-xs text-emerald-300 sm:flex"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Yayın altyapısı hazırlanıyor</div>
+          <a href="#topluluk" className="rounded-full border border-rose-400/30 bg-rose-500/10 px-4 py-2.5 text-xs font-bold text-rose-200 transition hover:bg-rose-500/20">Meydana katıl <span aria-hidden="true">↗</span></a>
         </div>
-        {menuOpen && <div className="shell flex gap-5 pb-4 text-sm md:hidden"><a href="#radyo">Canlı Radyo</a><a href="#program">Yayın Akışı</a><a href="#sohbet">Sohbet</a></div>}
       </header>
 
-      <section className="shell pb-10 pt-12 md:pb-16 md:pt-20">
-        <div className="mb-10 text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/5 px-4 py-2 text-xs font-semibold tracking-wide text-amber-300"><Radio size={14} /> TRAKYA'DAN ANADOLU'YA</div>
-          <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-6xl">Bir ülkenin sesi,<br /><span className="bg-gradient-to-r from-rose-400 via-amber-300 to-rose-400 bg-clip-text text-transparent">bir meydanın kalbi.</span></h1>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">Türkülerimizi, hikâyelerimizi ve memleket hasretimizi aynı frekansta buluşturuyoruz.</p>
+      <section className="shell relative grid gap-12 pb-16 pt-14 md:grid-cols-[1.04fr_.96fr] md:items-center md:pb-24 md:pt-24">
+        <div className="relative z-10">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/[.07] px-4 py-2 text-[10px] font-bold tracking-[.2em] text-amber-200"><Sparkles size={13} /> HER YÖREDEN, TEK MEYDANDAN</div>
+          <h1 className="max-w-2xl text-[clamp(2.7rem,6vw,5.3rem)] font-black leading-[1.02] tracking-[-.055em]">Memleketin sesi<br /><span className="bg-gradient-to-r from-rose-300 via-amber-200 to-rose-300 bg-clip-text text-transparent">burada buluşur.</span></h1>
+          <p className="mt-7 max-w-lg text-[15px] leading-8 text-slate-400">Trakya'dan Anadolu'ya türküler, hikâyeler ve memleket hasreti. Aynı frekansta, aynı meydanda.</p>
+          <div className="mt-9 flex flex-wrap gap-3"><a href="#radyo" className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3.5 text-sm font-bold shadow-lg shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-500"><Radio size={17} /> Radyoyu keşfet</a><a href="#arsiv" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-amber-300/30"><Music2 size={17} /> Ücretsiz müzikler</a></div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-slate-500"><span className="flex items-center gap-2"><MapPin size={14} className="text-rose-300" /> Türkiye'nin dört bir yanından</span><span className="flex items-center gap-2"><Heart size={14} className="text-rose-300" /> Bağımsız topluluk</span></div>
         </div>
-
-        <div id="radyo" className="glass grid overflow-hidden rounded-[30px] lg:grid-cols-[1.1fr_.9fr]">
-          <div className="relative flex min-h-[390px] flex-col items-center justify-center overflow-hidden p-8">
-            <div className="absolute left-8 top-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-slate-400"><RadioTower size={15} className="text-rose-400" /> Şimdi meydanda</div>
-            <div className="vinyl relative mt-7 h-56 w-56 rounded-full sm:h-64 sm:w-64">
-              <div className="absolute inset-[12%] rounded-full border border-white/5" /><div className="absolute inset-[23%] rounded-full border border-white/5" />
-              <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center"><Music2 className="mx-auto text-white" size={28} /><span className="mt-1 block text-[9px] font-black tracking-[.2em]">ANADOLU</span></div>
-            </div>
-            <div className="mt-7 text-center"><div className="text-xl font-bold">Meydanın İlk Frekansı</div><div className="mt-1 text-sm text-slate-400">Yayın bağlantısı kurulmayı bekliyor</div></div>
-            <div className="mt-5 flex items-center gap-1.5"><div className="equalizer flex h-7 items-center gap-1">{Array.from({ length: 18 }, (_, i) => <span key={i} style={{ height: 8 + (i * 7 % 19) }} />)}</div></div>
+        <div id="radyo" className="glass relative overflow-hidden rounded-[32px] p-6 shadow-2xl shadow-black/20 sm:p-8">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-rose-500/10 blur-3xl" />
+          <div className="relative flex items-center justify-between"><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-slate-400"><RadioTower size={15} className="text-rose-300" /> Anadolu Meydanı Radyo</div><span className="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-[10px] font-bold text-amber-200">Hazırlanıyor</span></div>
+          <div className="relative flex flex-col items-center py-8">
+            <div className="vinyl relative h-56 w-56 rounded-full sm:h-64 sm:w-64"><div className="absolute inset-[12%] rounded-full border border-white/10" /><div className="absolute inset-[23%] rounded-full border border-white/10" /><div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center"><AudioLines className="mx-auto text-white" size={29} /><span className="mt-2 block text-[9px] font-black tracking-[.24em]">ORTAK SESİMİZ</span></div></div>
+            <div className="mt-7 text-center"><div className="text-xl font-black">Sesimiz hiç kesilmesin.</div><p className="mt-2 text-xs text-slate-500">Sürekli yayın sunucusu kurulumu bekleniyor.</p></div>
+            <div className="equalizer mt-5 flex h-7 items-center gap-1">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ height: 7 + (i * 11 % 20) }} />)}</div>
           </div>
-          <div className="flex flex-col justify-center border-t border-white/10 bg-slate-950/25 p-7 sm:p-10 lg:border-l lg:border-t-0">
-            <div className="mb-6 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[.2em] text-slate-400">Canlı yayın</span><span className="rounded-full bg-amber-400/10 px-3 py-1 text-[11px] text-amber-300">Yakında</span></div>
-            <h2 className="text-3xl font-black">Sesimiz hiç<br />kesilmesin.</h2>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">Bu alan gerçek radyo akışına bağlanacak. Yayın sunucusu ve lisanslı/izinli müzik kataloğu hazır olduğunda oynatıcı aktif edilecek.</p>
-            <button disabled className="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-2xl bg-rose-600 px-6 py-4 font-bold text-white opacity-60 shadow-lg shadow-rose-950/40"><Play size={19} fill="currentColor" /> Yayın henüz aktif değil</button>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-white/[.04] p-4"><Headphones className="mb-2 text-amber-300" size={19} /><div className="text-xl font-bold">{listenerCount}</div><div className="text-xs text-slate-500">Dinleyici</div></div>
-              <div className="rounded-2xl bg-white/[.04] p-4"><Clock3 className="mb-2 text-amber-300" size={19} /><div className="text-xl font-bold">7/24</div><div className="text-xs text-slate-500">Hedef yayın düzeni</div></div>
-            </div>
-          </div>
+          <div className="relative grid grid-cols-2 gap-3 border-t border-white/[.08] pt-5"><div className="rounded-2xl bg-white/[.035] p-4"><Headphones size={18} className="mb-2 text-amber-200" /><div className="text-lg font-black">—</div><div className="text-[11px] text-slate-500">Canlı dinleyici</div></div><div className="rounded-2xl bg-white/[.035] p-4"><Clock3 size={18} className="mb-2 text-amber-200" /><div className="text-lg font-black">7/24</div><div className="text-[11px] text-slate-500">Hedef yayın düzeni</div></div></div>
+          <p className="relative mt-4 text-[11px] leading-5 text-slate-500">Bu oynatıcı henüz canlı akışa bağlı değil. Gerçek yayın hazır olmadan canlı ibaresi veya dinleyici sayısı gösterilmez.</p>
         </div>
       </section>
 
-      <section id="program" className="shell py-10 md:py-14">
-        <div className="mb-7 flex items-end justify-between"><div><div className="text-xs font-bold uppercase tracking-[.2em] text-amber-300">Radyoda bugün</div><h2 className="mt-2 text-3xl font-black">Yayın akışı</h2></div><span className="text-xs text-slate-500">Örnek program planı</span></div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {schedule.map((item) => <article key={item.time} className="glass rounded-2xl p-5 transition hover:-translate-y-1 hover:border-amber-400/30"><div className="text-2xl font-black text-amber-300">{item.time}</div><h3 className="mt-4 font-bold">{item.title}</h3><p className="mt-1 text-sm text-slate-500">{item.detail}</p></article>)}
-        </div>
-      </section>
-
-      <section id="sohbet" className="shell py-10 md:py-14">
-        <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="flex flex-col justify-center"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-rose-300"><MessageCircle size={15} /> Aynı meydandayız</div><h2 className="text-3xl font-black sm:text-4xl">Memleketin neresi olursa olsun,<br /><span className="text-amber-300">sohbetimiz ortak.</span></h2><p className="mt-5 max-w-md text-sm leading-7 text-slate-400">Sohbet alanı şu an arayüz demosudur. Gerçek zamanlı ve kalıcı mesajlaşma için Firebase bağlantısı ve moderasyon kuralları sonraki aşamada eklenecek.</p><div className="mt-6 flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={16} className="text-emerald-400" /> Güvenli sohbet ve moderasyon altyapısı planlandı</div></div>
-          <div className="glass overflow-hidden rounded-3xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4"><div className="flex items-center gap-2 font-bold"><MessageCircle size={18} className="text-rose-400" /> Meydan Sohbeti</div><span className="text-xs text-slate-500">{messages.length} demo mesaj</span></div>
-            <div className="flex h-[280px] flex-col gap-4 overflow-y-auto p-5">{messages.map((item, i) => <div key={i} className="flex gap-3"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-rose-500 to-amber-500 text-xs font-black">{item.name.slice(0,1).toUpperCase()}</div><div><div className="flex flex-wrap items-center gap-2"><span className="text-sm font-bold">{item.name}</span><span className="flex items-center gap-1 text-[10px] text-amber-300"><MapPin size={10} />{item.place}</span></div><p className="mt-1 text-sm text-slate-300">{item.message}</p></div></div>)}</div>
-            <form onSubmit={sendMessage} className="border-t border-white/10 bg-slate-950/30 p-4">
-              <div className="mb-3 grid grid-cols-2 gap-2"><input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={24} aria-label="Rumuz" className="min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs outline-none focus:border-rose-400" placeholder="Rumuz" /><input value={place} onChange={(e) => setPlace(e.target.value)} maxLength={24} aria-label="Memleket" className="min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs outline-none focus:border-rose-400" placeholder="Memleket" /></div>
-              <div className="flex gap-2"><input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={280} className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none placeholder:text-slate-600 focus:border-rose-400" placeholder="Meydana bir selam bırak..." /><button type="submit" aria-label="Mesaj gönder" className="grid h-11 w-12 shrink-0 place-items-center rounded-xl bg-rose-600 transition hover:bg-rose-500"><Send size={17} /></button></div>
-            </form>
+      <section id="arsiv" className="border-y border-white/[.06] bg-white/[.018] py-16 md:py-20">
+        <div className="shell">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><div className="text-[10px] font-black tracking-[.24em] text-amber-200">LİSANSLI BAŞLANGIÇ SEÇKİSİ</div><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Ücretsiz müzik arşivi</h2><p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">İlk seçkide CC0 lisanslı enstrümantal eserler var. Her parçanın kaynağı ve lisansı ayrı ayrı gösterilir.</p></div><a href="https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-amber-200 hover:text-amber-100">Sanatçı kataloğu <ArrowUpRight size={14} /></a></div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {music.map((track, index) => <article key={track.title} className="glass group rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-300/25">
+              <div className="flex items-center justify-between"><div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-rose-500/20 to-amber-300/10 text-amber-200"><Waves size={20} /></div><span className="rounded-full border border-emerald-300/20 bg-emerald-300/[.07] px-2.5 py-1 text-[9px] font-bold text-emerald-200">{track.license}</span></div>
+              <div className="mt-6 flex items-start justify-between gap-3"><div><h3 className="text-lg font-black">{track.title}</h3><p className="mt-1 text-xs text-slate-400">{track.artist}</p></div><span className="pt-1 text-xs tabular-nums text-slate-500">{track.duration}</span></div>
+              <div className="mt-4 flex items-center justify-between border-t border-white/[.07] pt-4"><span className="text-[10px] text-slate-500">{track.mood}</span><a href={track.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-200 transition group-hover:text-amber-100">Kaynağı aç <ArrowUpRight size={13} /></a></div>
+              <p className="mt-3 text-[10px] leading-5 text-slate-500">{track.note}. FMA'daki eser sayfasından dosyayı indir.</p>
+            </article>)}
           </div>
+          <div className="mt-6 rounded-2xl border border-amber-300/15 bg-amber-300/[.045] p-4 text-xs leading-6 text-slate-400"><ShieldCheck className="mr-2 inline text-amber-200" size={15} /> Bu kartlar lisans/kaynak kataloğudur; ses dosyaları henüz Anadolu Meydanı sunucusuna yüklenmiş değildir. Yayın sunucusuna alınmadan önce her dosyanın lisans kaydı ve indirilmiş dosya hash'i arşivlenecek.</div>
         </div>
       </section>
 
-      <footer className="mt-10 border-t border-white/10">
-        <div className="shell flex flex-col gap-4 py-8 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"><div><div className="font-black tracking-wide">ANADOLU MEYDANI</div><div className="mt-1 text-xs text-slate-500">Trakya'dan Anadolu'ya Ortak Sesimiz.</div></div><div className="text-xs text-slate-600">Bağımsız bir topluluk ve internet radyosu projesi · 2026</div></div>
-      </footer>
+      <section id="program" className="shell py-16 md:py-20">
+        <div className="mb-8 flex items-end justify-between"><div><div className="text-[10px] font-black tracking-[.24em] text-amber-200">GÜNÜN RİTMİ</div><h2 className="mt-3 text-3xl font-black sm:text-4xl">Yayın akışı</h2></div><span className="hidden text-xs text-slate-500 sm:block">Örnek program planı</span></div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{schedule.map((item) => <article key={item.time} className="glass rounded-2xl p-5 transition hover:-translate-y-1 hover:border-amber-300/25"><div className="flex items-center justify-between"><span className="text-2xl font-black tabular-nums text-amber-200">{item.time}</span><span className="rounded-full bg-white/[.05] px-2.5 py-1 text-[9px] text-slate-500">{item.tag}</span></div><h3 className="mt-5 font-bold">{item.title}</h3><p className="mt-1 text-xs text-slate-500">{item.detail}</p></article>)}</div>
+      </section>
+
+      <section id="topluluk" className="shell py-12 md:py-16"><div className="mb-8 max-w-2xl"><div className="text-[10px] font-black tracking-[.24em] text-rose-300">AYNI MEYDANDAYIZ</div><h2 className="mt-3 text-3xl font-black sm:text-4xl">Memleketin neresi olursa olsun,<br /><span className="text-amber-200">sohbetimiz ortak.</span></h2><p className="mt-4 text-sm leading-7 text-slate-400">Rumuzunla katıl, memleketini paylaş, sohbet et ve sıradaki şarkıyı iste.</p></div><CommunityHub /></section>
+
+      <footer className="mt-12 border-t border-white/[.08]"><div className="shell flex flex-col gap-4 py-9 sm:flex-row sm:items-center sm:justify-between"><div><div className="font-black tracking-[.12em]">ANADOLU <span className="text-rose-400">MEYDANI</span></div><div className="mt-1 text-xs text-slate-500">Trakya'dan Anadolu'ya Ortak Sesimiz.</div></div><div className="text-[11px] text-slate-600">Bağımsız topluluk ve internet radyosu projesi · 2026</div></div></footer>
     </main>
   );
 }
