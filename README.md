@@ -78,6 +78,12 @@ node scripts/set-admin-claim.mjs "FIREBASE_AUTH_UID"
 - Bu ilk sürümde otomatik spam/ban sistemi, raporlama kuyruğu ve App Check entegrasyonu henüz yoktur. Herkese açmadan önce bunlar eklenmelidir.
 - Kullanıcı rumuzu ve memleket etiketi kişisel veri olarak değerlendirilmelidir; gerçek ad/konum zorunlu tutulmaz.
 
+## Ücretsiz müzik arşivi
+
+Ana sayfadaki ilk seçki Free Music Archive üzerindeki HoliznaCC0 sanatçı kataloğundan alınan üç CC0 1.0 eser kaydını gösterir: Peaceful Drift, Into The Mist ve Saturation. Eser sayfaları kaynak ve lisans kanıtı olarak listelenmiştir. CC0 lisansı kopyalama, dağıtma ve herkese açık icra için geniş izin verir; yine de her indirilen dosyanın kendi eser sayfasındaki lisansını ayrıca doğrulayın. FMA, ücretsiz erişimin her eserin koşulsuz kullanım hakkı anlamına gelmediğini açıkça belirtir.
+
+**Önemli:** Bu sürümde eserlerin MP3 dosyaları henüz repoya veya Firebase Storage'a yüklenmemiştir. Sayfadaki bağlantılar orijinal eser/kaynak sayfalarını açar. Dosyaları yayın sunucusuna almadan önce orijinal indirme dosyası, eser sayfası, lisans URL'si, sanatçı adı ve SHA-256 özeti `music-manifest.json` benzeri bir kayıtla saklanmalıdır. CC BY gibi atıf isteyen lisanslarda sanatçı, eser, kaynak ve lisans bilgisi yayın sırasında görünür/duyulur biçimde sunulmalıdır.
+
 ## Gerçek 7/24 radyo
 
 Firebase sohbet ve hesap altyapısıdır; sürekli yayın sunucusu değildir. Gerçek yayın için ayrı bir sürekli çalışan Icecast + Liquidsoap sunucusu veya yönetilen yayın hizmeti gerekir. Ücretsiz katmanlar genellikle kesintisiz yayın garantisi vermez; sunucu seçimi yapmadan önce kaynak, bant genişliği, uyku politikası ve kota kontrol edilmelidir. Ücretsiz bir always-on sunucu doğrulanmadan yayın aktif gösterilmeyecektir.
