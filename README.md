@@ -78,11 +78,11 @@ node scripts/set-admin-claim.mjs "FIREBASE_AUTH_UID"
 - Bu ilk sürümde otomatik spam/ban sistemi, raporlama kuyruğu ve App Check entegrasyonu henüz yoktur. Herkese açmadan önce bunlar eklenmelidir.
 - Kullanıcı rumuzu ve memleket etiketi kişisel veri olarak değerlendirilmelidir; gerçek ad/konum zorunlu tutulmaz.
 
-## Ücretsiz müzik arşivi
+## Türküler ve marşlar
 
-Ana sayfadaki ilk seçki Free Music Archive üzerindeki HoliznaCC0 sanatçı kataloğundan alınan üç CC0 1.0 eser kaydını gösterir: Peaceful Drift, Into The Mist ve Saturation. Eser sayfaları kaynak ve lisans kanıtı olarak listelenmiştir. CC0 lisansı kopyalama, dağıtma ve herkese açık icra için geniş izin verir; yine de her indirilen dosyanın kendi eser sayfasındaki lisansını ayrıca doğrulayın. FMA, ücretsiz erişimin her eserin koşulsuz kullanım hakkı anlamına gelmediğini açıkça belirtir.
+Ana sayfadaki repertuvar; İzmir Marşı, Gençlik Marşı, Çanakkale Türküsü ile Edirne ve Rumeli yöresinden Edirne'nin Ardı Bayler, Yüksek Yüksek Tepelere, Kızılcıklar Oldu Mu, Alişimin Kaşları Kare ve Kavak Kavağa Yaslanır gibi eserleri kaynak bağlantılarıyla listeler. Edirne repertuvarı için Edirne'nin kültür portalındaki türkü dizini kullanılmıştır.
 
-**Önemli:** Bu sürümde eserlerin MP3 dosyaları henüz repoya veya Firebase Storage'a yüklenmemiştir. Sayfadaki bağlantılar orijinal eser/kaynak sayfalarını açar. Dosyaları yayın sunucusuna almadan önce orijinal indirme dosyası, eser sayfası, lisans URL'si, sanatçı adı ve SHA-256 özeti `music-manifest.json` benzeri bir kayıtla saklanmalıdır. CC BY gibi atıf isteyen lisanslarda sanatçı, eser, kaynak ve lisans bilgisi yayın sırasında görünür/duyulur biçimde sunulmalıdır.
+**Önemli:** Bu bağlantılar harici dinleme/kaynak sayfalarına yönlendirir; MP3 dosyaları repoya veya Firebase Storage'a yüklenmiş değildir ve bu sayfa henüz ses oynatmaz. Bir eserin geleneksel olması, belirli bir ses kaydının telifsiz olduğu anlamına gelmez. Kendi sunucumuzda barındırma veya radyoda yayın için kayıt ve icra hakları ayrıca doğrulanmalı; izin/lisans, kaynak ve SHA-256 bilgisi arşivlenmelidir.
 
 ## Gerçek 7/24 radyo
 
