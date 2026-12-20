@@ -4,18 +4,80 @@
 
 Türküleri, yöresel kültürü ve memleketlerden insanları ortak bir dijital meydanda buluşturmayı hedefleyen bağımsız internet radyosu ve topluluk platformu.
 
-## İlk sürüm
+## Uygulama durumu
 
-Next.js 14, TypeScript ve Tailwind CSS ile hazırlanan mobil uyumlu başlangıç arayüzü:
+- Next.js 14, TypeScript ve Tailwind CSS tabanlı mobil arayüz.
+- Firebase Authentication e-posta/şifre hesap akışı.
+- Firebase Realtime Database üzerinden kalıcı, gerçek zamanlı sohbet.
+- Şarkı isteği gönderimi ve admin onay/red kuyruğu.
+- Firebase Realtime Database güvenlik kuralları.
+- Admin yetkisi, yalnızca Firebase Admin SDK ile atanan doğrulanmış `admin: true` custom claim üzerinden verilir.
+- Icecast/Liquidsoap yayın motoru henüz kurulmadı; oynatıcı canlı yayın yapmıyor.
 
-- Radyo ana sayfası ve henüz bağlanmamış yayın oynatıcı alanı
-- Örnek yayın akışı
-- Tarayıcı içinde çalışan geçici sohbet demosu
-- PWA manifest başlangıcı
-- Firebase yapılandırması için .env örneği
-- GitHub Actions kalite kontrol iş akışı
+## Ücretsiz Firebase kurulumu
 
-**Şeffaflık:** Bu sürüm gerçek radyo yayını yapmaz. Sohbet mesajları sunucuya kaydedilmez ve sayfa yenilenince silinir. Dinleyici sayısı canlı ölçüm değildir; program saatleri örnek plandır.
+Firebase'in Spark (ücretsiz) planı ile başlayın. Kota ve ürün koşulları değişebileceği için dağıtımdan önce Firebase'in güncel plan/kota ekranını kontrol edin. Bu repo otomatik olarak ücretli plana geçiş yapmaz.
+
+1. Firebase Console'da yeni bir proje oluşturun.
+2. Authentication > Sign-in method bölümünden **Email/Password** sağlayıcısını etkinleştirin.
+3. Realtime Database oluşturun; bölgeyi seçin ve veritabanı URL'sini kopyalayın.
+4. Project settings > Your apps bölümünden bir Web App kaydedin.
+5. Web uygulama ayarlarını yerel `.env.local` dosyasına veya hosting sağlayıcısının environment variables alanına girin:
+
+```dotenv
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_DATABASE_URL=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+```
+
+6. Realtime Database > Rules bölümüne `database.rules.json` içeriğini yayımlayın. Firebase CLI ile:
+
+```bash
+npm install
+npx firebase-tools login
+npx firebase-tools use YOUR_FIREBASE_PROJECT_ID
+npx firebase-tools deploy --only database
+```
+
+7. Uygulamayı başlatın:
+
+```bash
+npm run dev
+```
+
+## İlk admin hesabını güvenli biçimde tanımlama
+
+Kayıt olan normal kullanıcılar admin olamaz. İlk admini güvenilir yerel makinede Firebase Admin SDK ile atayın:
+
+1. Firebase Console > Project settings > Service accounts bölümünden özel anahtar üretin. Bu JSON'u depoya koymayın; güvenli bir yerel konumda saklayın.
+2. Yerel terminalde:
+
+```bash
+export FIREBASE_PROJECT_ID="your-project-id"
+export GOOGLE_APPLICATION_CREDENTIALS="/secure/path/service-account.json"
+node scripts/set-admin-claim.mjs "FIREBASE_AUTH_UID"
+```
+
+3. Firebase Authentication kullanıcı listesinden UID'yi alın. Kullanıcı oturumu kapatıp tekrar açmalıdır; yeni ID token admin claim'ini taşır.
+4. Servis hesabı anahtarını paylaşmayın, commit etmeyin ve gereksizse Firebase Console'dan iptal edin.
+
+## Veri ve moderasyon
+
+- Mesajlar yalnızca oturum açmış kullanıcılara okunur.
+- Kullanıcı yalnızca kendi UID'siyle yeni mesaj/istek oluşturabilir.
+- Mesaj uzunluğu ve alan sınırları Realtime Database kurallarında doğrulanır.
+- Mesaj silme ve istek durumunu değiştirme admin custom claim gerektirir.
+- Şarkı istekleri yalnızca admin tarafından okunur; kullanıcılar diğer kullanıcıların isteklerini göremez.
+- Bu ilk sürümde otomatik spam/ban sistemi, raporlama kuyruğu ve App Check entegrasyonu henüz yoktur. Herkese açmadan önce bunlar eklenmelidir.
+- Kullanıcı rumuzu ve memleket etiketi kişisel veri olarak değerlendirilmelidir; gerçek ad/konum zorunlu tutulmaz.
+
+## Gerçek 7/24 radyo
+
+Firebase sohbet ve hesap altyapısıdır; sürekli yayın sunucusu değildir. Gerçek yayın için ayrı bir sürekli çalışan Icecast + Liquidsoap sunucusu veya yönetilen yayın hizmeti gerekir. Ücretsiz katmanlar genellikle kesintisiz yayın garantisi vermez; sunucu seçimi yapmadan önce kaynak, bant genişliği, uyku politikası ve kota kontrol edilmelidir. Ücretsiz bir always-on sunucu doğrulanmadan yayın aktif gösterilmeyecektir.
+
+Yayına alınacak her eser için hak sahibi, kaynak, lisans/izin kapsamı ve kanıtı kaydedilmelidir. İnternette bulunması veya gömülü oynatılabilmesi bağımsız radyo yayını için otomatik izin anlamına gelmez.
 
 ## Yerel geliştirme
 
@@ -23,37 +85,10 @@ Node.js 20 LTS önerilir.
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Uygulama: http://localhost:3000
-
-```bash
 npm run lint
 npm run typecheck
 npm run build
 ```
-
-## Yol haritası
-
-1. Arayüz, erişilebilirlik, CI ve temel testler.
-2. Firebase Authentication + Realtime Database ile kalıcı, gerçek zamanlı sohbet.
-3. Sunucu tarafında doğrulanan admin rolleri, moderasyon, şarkı istekleri ve duyurular.
-4. Gerçek yayın kaynağı ve AutoDJ (Icecast + Liquidsoap veya yönetilen yayın hizmeti).
-5. Lisans/izin kayıtları, yayın kataloğu, program planlayıcı ve dinleyici ölçümü.
-6. PWA kurulumu ve mobil cihaz testleri.
-
-## 7/24 yayın ve telif
-
-Gerçek 7/24 yayın için sürekli çalışan bir yayın kaynağı gerekir; yalnızca açık bir tarayıcı sekmesine veya Firebase zamanlayıcısına güvenilmez. Yayına alınacak her kayıt için eser, hak sahibi, kaynak, lisans/izin kapsamı ve kanıtı saklanmalıdır. Bir parçanın internette bulunması veya gömülü oynatılabilmesi bağımsız radyo yayını için otomatik izin anlamına gelmez.
-
-## Güvenlik
-
-- Gizli anahtarlar ve Firebase Admin kimlik bilgileri depoya commit edilmez.
-- Admin yetkisi yalnızca arayüzdeki bir butonla korunmaz; sunucu tarafında doğrulanır.
-- Sohbet için hız sınırı, mesaj doğrulama, raporlama ve moderasyon gerekir.
-- Lisans kanıtı olmayan müzik yayına alınmaz.
 
 ## Marka renkleri
 
