@@ -14,15 +14,20 @@ Türküleri, yöresel kültürü ve memleketlerden insanları ortak bir dijital 
 - Admin yetkisi, yalnızca Firebase Admin SDK ile atanan doğrulanmış `admin: true` custom claim üzerinden verilir.
 - Icecast/Liquidsoap yayın motoru henüz kurulmadı; oynatıcı canlı yayın yapmıyor.
 
-## Ücretsiz Firebase kurulumu
+## Firebase yapılandırması
 
-Firebase'in Spark (ücretsiz) planı ile başlayın. Kota ve ürün koşulları değişebileceği için dağıtımdan önce Firebase'in güncel plan/kota ekranını kontrol edin. Bu repo otomatik olarak ücretli plana geçiş yapmaz.
+Bu depo `anadolu-meydani` Firebase projesinin Web App yapılandırmasıyla bağlandı. Realtime Database bölgesi `europe-west1` olarak ayarlı. Email/Password sağlayıcısı kullanıcı tarafından etkinleştirildi. Uygulamanın istemci yapılandırması `src/lib/firebase.ts` içinde ve `.env.example` dosyasında bulunur; istenirse aynı değerler yerel `.env.local` dosyasına veya hosting ortam değişkenlerine taşınabilir.
 
-1. Firebase Console'da yeni bir proje oluşturun.
-2. Authentication > Sign-in method bölümünden **Email/Password** sağlayıcısını etkinleştirin.
-3. Realtime Database oluşturun; bölgeyi seçin ve veritabanı URL'sini kopyalayın.
-4. Project settings > Your apps bölümünden bir Web App kaydedin.
-5. Web uygulama ayarlarını yerel `.env.local` dosyasına veya hosting sağlayıcısının environment variables alanına girin:
+Firebase'in Spark (ücretsiz) planıyla başlamak mümkündür. Kota ve ürün koşulları değişebileceği için dağıtımdan önce Firebase'in güncel plan/kota ekranını kontrol edin. Bu repo otomatik olarak ücretli plana geçiş yapmaz.
+
+1. [Firebase Realtime Database Rules](https://console.firebase.google.com/project/anadolu-meydani/database/anadolu-meydani-default-rtdb/rules) sayfasını açın.
+2. `database.rules.json` dosyasının içeriğini Rules alanına yapıştırıp **Publish** seçin. Bu adım tamamlanmadan gerçek kullanıcı verisiyle uygulamayı açmayın.
+3. Hosting kullanırken `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_DATABASE_URL`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID` ve `NEXT_PUBLIC_FIREBASE_APP_ID` değerlerini ortam değişkenlerine ekleyin.
+4. Yerel geliştirme için `.env.example` dosyasını `.env.local` olarak kopyalayın ve değerleri girin. `.env.local` dosyasını Git'e commit etmeyin.
+
+Web yapılandırma değerleri istemci uygulamasında görünür; erişim güvenliği Realtime Database kurallarıyla sağlanır. Admin SDK servis hesabı anahtarı hiçbir zaman istemciye veya depoya eklenmemelidir.
+
+Firebase CLI ile kuralları yayımlamak isterseniz:
 
 ```dotenv
 NEXT_PUBLIC_FIREBASE_API_KEY=
@@ -37,7 +42,7 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 ```bash
 npm install
 npx firebase-tools login
-npx firebase-tools use YOUR_FIREBASE_PROJECT_ID
+npx firebase-tools use anadolu-meydani
 npx firebase-tools deploy --only database
 ```
 
