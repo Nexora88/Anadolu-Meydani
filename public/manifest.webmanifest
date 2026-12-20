@@ -1,0 +1,10 @@
+{
+  "name": "Anadolu Meydanı",
+  "short_name": "Meydan",
+  "description": "Trakya'dan Anadolu'ya Ortak Sesimiz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090f1d",
+  "theme_color": "#0F172A",
+  "lang": "tr"
+}
